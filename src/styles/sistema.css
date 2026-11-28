@@ -93,7 +93,7 @@
 }
 .sistema button.principal {
   background: var(--brand-orange);
-  color: #211307;
+  color: #fff;
   box-shadow: var(--shadow-hard);
 }
 .sistema input {
@@ -161,7 +161,6 @@
 }
 .sistema .pastas button[aria-pressed='true'] {
   background: var(--surface-2);
-  border-top: 2px solid var(--brand-orange);
   color: var(--text);
 }
 .abas b {

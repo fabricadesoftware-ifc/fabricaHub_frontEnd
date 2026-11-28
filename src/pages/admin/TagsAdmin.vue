@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import EsqueletoSistema from '@/components/global/EsqueletoSistema.vue'
+import { useAtrasoInicial } from '@/composables/useAtrasoInicial'
 import { computed, reactive, ref, useTemplateRef } from 'vue'
 import { tagsAcesso, criarTag, alternarTag, estadoTag } from '@/api/tagsAcesso'
 import { useAuthStore } from '@/stores/auth'
@@ -38,16 +40,19 @@ function abrir() {
   erro.value = ''
   modal.value?.showModal()
 }
+const { carregando } = useAtrasoInicial()
 </script>
 <template>
   <div class="sistema">
     <header>
       <div>
         <small>&lt; ETIQUETAS DE ENTRADA /&gt;</small>
-        <h1>Tags de <span>acesso_</span></h1>
+        <h1>Tags de <span>acesso</span></h1>
       </div>
       <button class="principal" @click="abrir">+ Nova tag</button>
     </header>
+    <EsqueletoSistema v-if="carregando" variante="cards" />
+    <template v-else>
     <nav class="abas" aria-label="Estado da tag">
       <button
         v-for="f in ['Todas', 'Ativas', 'Inativas']"
@@ -120,6 +125,7 @@ function abrir() {
         </footer>
       </form>
     </dialog>
+    </template>
   </div>
 </template>
 

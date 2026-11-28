@@ -49,7 +49,7 @@ const resultados = computed(() => {
     <CabecalhoPagina
       :rotulo="secao ? '< ADMINISTRAÇÃO />' : '< SALA DA COORDENAÇÃO /> · ' + dataCabecalho(agora)"
       :titulo="secao ? titulos[secao] : saudacao(agora) + ', '"
-      :destaque="secao ? '_' : (auth.usuario?.nome ?? 'Admin') + '_'"
+      :destaque="secao ? '' : (auth.usuario?.nome ?? 'Admin')"
     >
       <template v-if="!secao" #acoes>
         <div class="busca" @keydown.esc="busca = ''">
@@ -162,7 +162,7 @@ dl div { flex: 1 1 90px; padding-bottom: 4px; border-bottom: 1px solid var(--bor
 dt, th { color: var(--text-muted); }
 dd { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; }
 .situacao { padding: 8px 10px; border-radius: 5px; background: var(--tile); }
-.pendente { background: var(--brand-orange); color: #201007; }
+.pendente { background: var(--brand-orange); color: #fff; }
 .livro :deep(.corpo) { padding: 0; }
 .tabela { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }

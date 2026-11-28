@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import EsqueletoSistema from '@/components/global/EsqueletoSistema.vue'
+import { useAtrasoInicial } from '@/composables/useAtrasoInicial'
 import { ref } from 'vue'
 import { catalogo, categorias, alterarItem, usos, type Categoria } from '@/api/cadastros'
 import { useAuthStore } from '@/stores/auth'
@@ -31,15 +33,18 @@ async function salvar(anterior: string | null, valor: string | null) {
     aviso.value = e instanceof Error ? e.message : 'Falha ao salvar.'
   }
 }
+const { carregando } = useAtrasoInicial()
 </script>
 <template>
   <div class="sistema">
     <header>
       <div>
         <small>&lt; FICHÁRIO /&gt; · LISTAS USADAS NOS FORMULÁRIOS</small>
-        <h1>Cadastros<span>_</span></h1>
+        <h1>Cadastros</h1>
       </div>
     </header>
+    <EsqueletoSistema v-if="carregando" variante="tabela" />
+    <template v-else>
     <div>
       <nav class="abas pastas" aria-label="Categorias">
         <button v-for="c in categorias" :key="c" :aria-pressed="aba === c" @click="selecionar(c)">
@@ -96,6 +101,7 @@ async function salvar(anterior: string | null, valor: string | null) {
         </p>
       </section>
     </div>
+    </template>
   </div>
 </template>
 

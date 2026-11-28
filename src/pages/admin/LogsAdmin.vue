@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import EsqueletoSistema from '@/components/global/EsqueletoSistema.vue'
+import { useAtrasoInicial } from '@/composables/useAtrasoInicial'
 import { computed, ref, watch } from 'vue'
 import { registros, tiposLog } from '@/api/auditoria'
 import { dataHora, diaRelativo, isoDia } from '@/utils/datas'
@@ -35,16 +37,19 @@ function exportar() {
     .join('\r\n')
   baixar(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }), 'auditoria.csv')
 }
+const { carregando } = useAtrasoInicial()
 </script>
 <template>
   <div class="sistema">
     <header>
       <div>
         <small>&lt; FITA DE REGISTRO /&gt;</small>
-        <h1>Logs e <span>auditoria_</span></h1>
+        <h1>Logs e <span>auditoria</span></h1>
       </div>
       <button @click="exportar">Exportar CSV</button>
     </header>
+    <EsqueletoSistema v-if="carregando" variante="logs" />
+    <template v-else>
     <section class="painel-sis filtros-log">
       <div class="faixa">
         <small>Tipo</small
@@ -115,6 +120,7 @@ function exportar() {
       <p v-if="!filtrados.length">Nenhum registro corresponde aos filtros.</p>
       <button v-if="filtrados.length > limite" @click="limite += 10">Carregar mais</button>
     </section>
+    </template>
   </div>
 </template>
 

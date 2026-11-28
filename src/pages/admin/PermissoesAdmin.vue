@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import EsqueletoSistema from '@/components/global/EsqueletoSistema.vue'
+import { useAtrasoInicial } from '@/composables/useAtrasoInicial'
 const papeis = ['Membro', 'Líder', 'Admin']
 const grupos = [
   {
@@ -50,16 +52,19 @@ const grupos = [
   },
 ]
 const linhas = grupos.flatMap((g) => g.itens)
+const { carregando } = useAtrasoInicial()
 </script>
 <template>
   <div class="sistema">
     <header>
       <div>
         <small>&lt; REGIMENTO /&gt; · O QUE CADA PAPEL PODE FAZER</small>
-        <h1>Permissões<span>_</span></h1>
+        <h1>Permissões</h1>
       </div>
       <span class="selo">Somente leitura</span>
     </header>
+    <EsqueletoSistema v-if="carregando" variante="matriz" />
+    <template v-else>
     <div class="resumo-papeis">
       <section v-for="(p, i) in papeis" :key="p" class="painel-sis">
         <small
@@ -106,6 +111,7 @@ const linhas = grupos.flatMap((g) => g.itens)
         lidere o projeto.
       </p>
     </section>
+    </template>
   </div>
 </template>
 

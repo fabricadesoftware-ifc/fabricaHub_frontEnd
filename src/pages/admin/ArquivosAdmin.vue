@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EsqueletoSistema from '@/components/global/EsqueletoSistema.vue'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import { arquivosApi, capacidade, classe, type Arquivo } from '@/api/arquivos'
 import { registrar } from '@/api/auditoria'
@@ -89,9 +90,11 @@ async function remover(a: Arquivo) {
     <header>
       <div>
         <small>&lt; ARQUIVO GERAL /&gt; · {{ itens.length }} ARQUIVOS</small>
-        <h1>Arquivos<span>_</span></h1>
+        <h1>Arquivos</h1>
       </div>
     </header>
+    <EsqueletoSistema v-if="carregando" variante="arquivos" />
+    <template v-else>
     <div class="envio-grid">
       <section
         class="drop"
@@ -181,6 +184,7 @@ async function remover(a: Arquivo) {
         {{ carregando ? 'Carregando arquivos…' : 'Nenhum arquivo encontrado.' }}
       </p>
     </section>
+    </template>
   </div>
 </template>
 
