@@ -5,7 +5,6 @@ import BotaoBase from '@/components/global/BotaoBase.vue'
 import IconeSvg from '@/components/global/IconeSvg.vue'
 import { useLogin } from '@/composables/useLogin'
 import AuthLayout from '@/layouts/AuthLayout.vue'
-import { LINK_COORDENACAO } from '@/utils/contato'
 
 const { entrando, entrarComGitHub } = useLogin()
 
@@ -66,13 +65,9 @@ const barras = [1, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 1, 2, 1
           <div class="rodape-cracha">
             <svg class="codigo-barras" width="58" height="18" viewBox="0 0 58 18" aria-hidden="true">
               <rect v-for="([x, largura], i) in barras" :key="i" :x="x" y="0" :width="largura" height="18" />
-            </svg>
-            <span class="numero">Nº — · ARAQUARI</span>
-          </div>
+            </svg>          </div>
         </template>
       </Cracha>
-
-      <p class="ajuda">Precisa de ajuda? <a :href="LINK_COORDENACAO">Fale com a coordenação</a></p>
     </div>
   </AuthLayout>
 </template>
@@ -172,7 +167,7 @@ const barras = [1, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 1, 2, 1
 .rodape-cracha {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -180,32 +175,9 @@ const barras = [1, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 1, 2, 1
   fill: var(--text-muted);
 }
 
-.numero {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  color: var(--text-subtle);
-}
-
-.ajuda {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.ajuda a {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.ajuda a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 599px) {
   .mini-fichas {
-    grid-template-columns: minmax(0, 1fr);
+    display: none;
   }
 }
 </style>

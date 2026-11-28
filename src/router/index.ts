@@ -48,7 +48,6 @@ const rotasAdmin: RouteRecordRaw[] = [
 const routes: RouteRecordRaw[] = [
   // Públicas
   { path: '/login', name: 'login', component: () => import('@/pages/auth/LoginPage.vue'), meta: { publica: true } },
-  { path: '/redirecionando', name: 'redirecionando', component: () => import('@/pages/auth/RedirecionandoPage.vue'), meta: { publica: true } },
   {
     path: '/carregando',
     name: 'carregando',
