@@ -22,14 +22,6 @@ const temPastas = computed(() => props.papel !== 'admin')
     </div>
 
     <div v-if="temPastas" class="secao">
-      <EsqueletoBloco largura="128px" altura="22px" raio="4px" />
-      <div v-for="j in 3" :key="j" class="pasta">
-        <EsqueletoBloco largura="72px" altura="12px" raio="4px 4px 0 0" />
-        <div class="cartao">
-          <EsqueletoBloco :largura="larguras[j + 1]" altura="12px" />
-          <EsqueletoBloco altura="3px" />
-        </div>
-      </div>
       <div class="cartao entrega">
         <EsqueletoBloco largura="96px" altura="10px" />
         <EsqueletoBloco largura="110px" altura="22px" />
@@ -70,11 +62,6 @@ const temPastas = computed(() => props.papel !== 'admin')
   gap: 12px;
   min-height: 44px;
   padding: 0 12px;
-}
-
-.pasta {
-  display: flex;
-  flex-direction: column;
 }
 
 .cartao {

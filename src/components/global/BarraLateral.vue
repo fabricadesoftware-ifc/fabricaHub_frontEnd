@@ -3,7 +3,6 @@ import Cracha from '@/components/global/Cracha.vue'
 import EsqueletoBarraLateral from '@/components/global/EsqueletoBarraLateral.vue'
 import ItemMenu from '@/components/global/ItemMenu.vue'
 import MarcaFabrica from '@/components/global/MarcaFabrica.vue'
-import PastaProjeto from '@/components/global/PastaProjeto.vue'
 import PortaEtiqueta from '@/components/global/PortaEtiqueta.vue'
 import ProximaEntrega from '@/components/global/ProximaEntrega.vue'
 import { useMenuLateral } from '@/composables/useMenuLateral'
@@ -14,7 +13,7 @@ import { useAuthStore } from '@/stores/auth'
 const auth = useAuthStore()
 const { trocarConta } = useLogin()
 const { papel } = useRole()
-const { carregando, secoes, pastas, proximaEntrega } = useMenuLateral()
+const { carregando, secoes, proximaEntrega } = useMenuLateral()
 </script>
 
 <template>
@@ -30,15 +29,6 @@ const { carregando, secoes, pastas, proximaEntrega } = useMenuLateral()
         <ul class="itens">
           <li v-for="item in secao.itens" :key="item.rotulo">
             <ItemMenu v-bind="item" />
-          </li>
-        </ul>
-      </section>
-
-      <section v-if="pastas.length" class="secao" aria-labelledby="secao-projetos">
-        <PortaEtiqueta id="secao-projetos" :texto="`0${secoes.length + 1} · MEUS PROJETOS`" />
-        <ul class="pastas">
-          <li v-for="pasta in pastas" :key="pasta.id">
-            <PastaProjeto v-bind="pasta" />
           </li>
         </ul>
       </section>
@@ -64,7 +54,7 @@ const { carregando, secoes, pastas, proximaEntrega } = useMenuLateral()
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: 20px 14px;
+  padding: 24px 20px;
   background: var(--sidebar);
   border-right: 1px solid var(--border);
 }
@@ -81,8 +71,7 @@ const { carregando, secoes, pastas, proximaEntrega } = useMenuLateral()
   gap: 8px;
 }
 
-.itens,
-.pastas {
+.itens {
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -94,18 +83,15 @@ const { carregando, secoes, pastas, proximaEntrega } = useMenuLateral()
   gap: 2px;
 }
 
-.pastas {
-  gap: 10px;
-}
-
 .cracha {
   margin-top: auto;
 }
 
-@media (max-width: 799px) {
+/* No menu em tela cheia (mobile) não há borda lateral */
+@media (max-width: 863px) {
   .barra-lateral {
+    padding-top: 28px;
     border-right: 0;
-    border-bottom: 1px solid var(--border);
   }
 }
 </style>
