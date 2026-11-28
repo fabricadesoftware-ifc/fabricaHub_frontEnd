@@ -36,7 +36,7 @@ withDefaults(
     <div class="faixa" aria-hidden="true" />
     <div class="corpo">
       <span class="avatar">
-        <AvatarPessoa :nome="nome" :cor="cor" :iniciais="iniciais" :foto="foto" :tamanho="tamanho === 'grande' ? 72 : 40" />
+        <AvatarPessoa :nome="nome" :cor="cor" :iniciais="iniciais" :foto="foto" :tamanho="tamanho === 'grande' ? 72 : 56" />
         <span v-if="online" class="online"><span class="sr-only">online</span></span>
       </span>
       <component :is="nivel" class="nome">
@@ -93,7 +93,7 @@ withDefaults(
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 18px 14px 14px;
+  padding: 26px 18px 20px;
   background: var(--surface);
   text-align: center;
 }
@@ -115,7 +115,7 @@ withDefaults(
 }
 
 .nome {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -146,12 +146,12 @@ withDefaults(
 
 .usuario {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text-subtle);
 }
 
 .curso {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--cor-papel-claro);
 }
@@ -161,14 +161,14 @@ withDefaults(
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 8px 18px;
   background: var(--surface);
   border-top: 1px dashed rgba(255, 255, 255, .12);
   border-radius: 0 0 var(--radius-menu) var(--radius-menu);
   box-shadow: var(--shadow-hard);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .14em;
 }
