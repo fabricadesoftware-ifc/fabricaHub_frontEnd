@@ -8,6 +8,8 @@ import EsqueletoBloco from '@/components/global/EsqueletoBloco.vue'
 import EstadoErro from '@/components/global/EstadoErro.vue'
 import EstadoVazio from '@/components/global/EstadoVazio.vue'
 import GrupoPilulas from '@/components/global/GrupoPilulas.vue'
+import LinhaBusca from '@/components/global/LinhaBusca.vue'
+import FiltroMultiplo, { type GrupoFiltro } from '@/components/global/FiltroMultiplo.vue'
 import CartaoProjeto from '@/components/projects/CartaoProjeto.vue'
 import { STATUS_PROJETO, useListaProjetos } from '@/composables/useListaProjetos'
 import type { StatusProjeto } from '@/utils/tipos'
@@ -36,6 +38,46 @@ const opcoesStatus: { valor: StatusProjeto | null; rotulo: string }[] = [
   ...STATUS_PROJETO.map((s) => ({ valor: s, rotulo: s })),
 ]
 
+/** Mobile: todos os filtros num painel só, ao lado da busca. */
+const gruposFiltro = computed<GrupoFiltro[]>(() => [
+  {
+    chave: 'status',
+    rotulo: 'Status',
+    valor: status.value ?? 'todos',
+    padrao: 'todos',
+    opcoes: opcoesStatus.map((o) => ({ valor: o.valor ?? 'todos', rotulo: o.rotulo })),
+  },
+  {
+    chave: 'tecnologia',
+    rotulo: 'Tecnologia',
+    valor: tecnologia.value,
+    padrao: '',
+    opcoes: [{ valor: '', rotulo: 'Todas' }, ...tecnologias.value.map((t) => ({ valor: t, rotulo: t }))],
+  },
+  {
+    chave: 'meus',
+    rotulo: 'Participação',
+    valor: soMeus.value ? 'meus' : '',
+    padrao: '',
+    opcoes: [
+      { valor: '', rotulo: 'Todos' },
+      { valor: 'meus', rotulo: 'Só os meus' },
+    ],
+  },
+])
+
+function alterarFiltro(chave: string, valor: string) {
+  if (chave === 'status') status.value = valor === 'todos' ? null : (valor as StatusProjeto)
+  else if (chave === 'tecnologia') tecnologia.value = valor
+  else soMeus.value = valor === 'meus'
+}
+
+function limparFiltrosMobile() {
+  status.value = null
+  tecnologia.value = ''
+  soMeus.value = false
+}
+
 const rotulo = computed(() => `< ARQUIVO DE PROJETOS /> · ${total.value} PROJETOS`)
 </script>
 
@@ -43,7 +85,14 @@ const rotulo = computed(() => `< ARQUIVO DE PROJETOS /> · ${total.value} PROJET
   <div class="pagina">
     <CabecalhoPagina class="surgir" :rotulo="rotulo" titulo="Todos os " destaque="projetos">
       <template #acoes>
-        <CampoBusca v-model="busca" class="busca" placeholder="Buscar projeto..." label="Buscar projeto" />
+        <LinhaBusca>
+          <template #busca>
+            <CampoBusca v-model="busca" class="busca" placeholder="Buscar projeto..." label="Buscar projeto" />
+          </template>
+          <template #filtro>
+            <FiltroMultiplo :grupos="gruposFiltro" rotulo="Filtrar projetos" @alterar="alterarFiltro" @limpar="limparFiltrosMobile" />
+          </template>
+        </LinhaBusca>
         <BotaoBase v-if="gestao" :para="{ name: 'admin-projetos-criar' }">Novo projeto</BotaoBase>
       </template>
     </CabecalhoPagina>
@@ -122,6 +171,17 @@ const rotulo = computed(() => `< ARQUIVO DE PROJETOS /> · ${total.value} PROJET
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+@media (max-width: 599px) {
+  .pagina {
+    gap: 16px;
+  }
+
+  /* No celular todos os filtros ficam no painel ao lado da busca */
+  .filtros {
+    display: none;
+  }
 }
 
 .alternar {

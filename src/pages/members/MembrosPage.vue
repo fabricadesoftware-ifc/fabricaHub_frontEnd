@@ -8,6 +8,8 @@ import EsqueletoBloco from '@/components/global/EsqueletoBloco.vue'
 import EstadoErro from '@/components/global/EstadoErro.vue'
 import EstadoVazio from '@/components/global/EstadoVazio.vue'
 import GrupoPilulas from '@/components/global/GrupoPilulas.vue'
+import LinhaBusca from '@/components/global/LinhaBusca.vue'
+import FiltroMultiplo, { type GrupoFiltro } from '@/components/global/FiltroMultiplo.vue'
 import CrachaMembro from '@/components/members/CrachaMembro.vue'
 import { useListaMembros, type FiltroStatusMembro } from '@/composables/useListaMembros'
 import { cursoCurto } from '@/utils/pessoas'
@@ -25,6 +27,43 @@ const opcoesStatus: { valor: FiltroStatusMembro; rotulo: string }[] = [
   { valor: 'todos', rotulo: 'Todos' },
 ]
 
+const statusInicial: FiltroStatusMembro = props.gestao ? 'todos' : 'ativos'
+
+/** Mobile: todos os filtros num painel só, ao lado da busca. */
+const gruposFiltro = computed<GrupoFiltro[]>(() => {
+  const grupos: GrupoFiltro[] = [
+    { chave: 'status', rotulo: 'Situação', valor: status.value, padrao: statusInicial, opcoes: opcoesStatus },
+  ]
+  if (props.gestao) {
+    grupos.push({
+      chave: 'papel',
+      rotulo: 'Papel',
+      valor: papelGestao.value,
+      padrao: '',
+      opcoes: [{ valor: '', rotulo: 'Todos' }, ...['Admin', 'Líder', 'Membro'].map((p) => ({ valor: p, rotulo: p }))],
+    })
+  }
+  grupos.push(
+    { chave: 'curso', rotulo: 'Curso', valor: curso.value, padrao: '', opcoes: [{ valor: '', rotulo: 'Todos' }, ...cursos.value.map((c) => ({ valor: c, rotulo: c }))] },
+    { chave: 'area', rotulo: 'Área', valor: area.value, padrao: '', opcoes: [{ valor: '', rotulo: 'Todas' }, ...areas.value.map((a) => ({ valor: a, rotulo: a }))] },
+  )
+  return grupos
+})
+
+function alterarFiltro(chave: string, valor: string) {
+  if (chave === 'status') status.value = valor as FiltroStatusMembro
+  else if (chave === 'papel') papelGestao.value = valor
+  else if (chave === 'curso') curso.value = valor
+  else area.value = valor
+}
+
+function limparFiltrosMobile() {
+  status.value = statusInicial
+  papelGestao.value = ''
+  curso.value = ''
+  area.value = ''
+}
+
 const rotulo = computed(() => `< MEMBROS /> · ${total.value} PESSOAS`)
 </script>
 
@@ -32,7 +71,14 @@ const rotulo = computed(() => `< MEMBROS /> · ${total.value} PESSOAS`)
   <div class="pagina">
     <CabecalhoPagina class="surgir" :rotulo="rotulo" titulo="Quem faz a " destaque="Fábrica">
       <template #acoes>
-        <CampoBusca v-model="busca" class="busca" placeholder="Buscar por nome ou @usuário" label="Buscar por nome ou @usuário" />
+        <LinhaBusca>
+          <template #busca>
+            <CampoBusca v-model="busca" class="busca" placeholder="Buscar por nome ou @usuário" label="Buscar por nome ou @usuário" />
+          </template>
+          <template #filtro>
+            <FiltroMultiplo :grupos="gruposFiltro" rotulo="Filtrar membros" @alterar="alterarFiltro" @limpar="limparFiltrosMobile" />
+          </template>
+        </LinhaBusca>
       </template>
     </CabecalhoPagina>
 
@@ -108,9 +154,17 @@ const rotulo = computed(() => `< MEMBROS /> · ${total.value} PESSOAS`)
   gap: 12px;
 }
 
+/* Celular: o status é o select ao lado da busca; os outros filtros dividem a linha */
+@media (max-width: 599px) {
+  /* No celular todos os filtros ficam no painel ao lado da busca */
+  .filtros {
+    display: none;
+  }
+}
+
 .grade {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px 16px;
   margin: 0;
   padding: 0;

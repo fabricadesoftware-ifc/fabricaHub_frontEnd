@@ -139,3 +139,60 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* Scroll personalizado: fino, discreto, laranja ao passar o mouse */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .14);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-orange);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox não suporta os pseudo-elementos acima */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .18) transparent;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+/* Rede de segurança: nenhuma página gera rolagem horizontal */
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 599px) {
+  /* 16px evita o zoom automático do iOS ao focar um campo */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Palavras longas (e-mails, links, branches) quebram em vez de estourar a tela */
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: anywhere;
+  }
+}
