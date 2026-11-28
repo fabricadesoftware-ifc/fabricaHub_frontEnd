@@ -1,49 +1,37 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import AgendaSemana from '@/components/dashboard/AgendaSemana.vue'
+import { computed, onMounted } from 'vue'
 import EsqueletoDashboard from '@/components/dashboard/EsqueletoDashboard.vue'
 import ItemAtividade from '@/components/dashboard/ItemAtividade.vue'
 import CabecalhoPagina from '@/components/global/CabecalhoPagina.vue'
-import CampoBusca from '@/components/global/CampoBusca.vue'
+import BuscaGlobal from '@/components/global/BuscaGlobal.vue'
 import CartaoSecao from '@/components/global/CartaoSecao.vue'
 import EstadoErro from '@/components/global/EstadoErro.vue'
 import EstadoVazio from '@/components/global/EstadoVazio.vue'
 import FichaContador from '@/components/global/FichaContador.vue'
 import IconeSvg from '@/components/global/IconeSvg.vue'
 import ItemMensagem from '@/components/messages/ItemMensagem.vue'
-import ItemNoticia from '@/components/news/ItemNoticia.vue'
 import CartaoProjeto from '@/components/projects/CartaoProjeto.vue'
 import LinhaTarefa from '@/components/tasks/LinhaTarefa.vue'
-import CartaoEquipe from '@/components/teams/CartaoEquipe.vue'
 import { useDashboard } from '@/composables/useDashboard'
 import { useMoverTarefa } from '@/composables/useMoverTarefa'
 import { useRole } from '@/composables/useRole'
 import { useAuthStore } from '@/stores/auth'
-import { dataCabecalho, dataCurta, isoDia, saudacao } from '@/utils/datas'
-import type { Usuario } from '@/utils/tipos'
+import { dataCabecalho, saudacao } from '@/utils/datas'
 
 const auth = useAuthStore()
-const router = useRouter()
 const {
   carregar,
   tentarDeNovo,
   carregando,
   erro,
   abertas,
-  abertasAlta,
   emRevisao,
   paraRevisar,
   caderno,
   meusProjetos,
   naoLidas,
-  naoLidasEmTarefas,
   mensagensRecentes,
   atividades,
-  minhasEquipes,
-  noticias,
-  dias,
-  semana,
   usuario,
   nomeProjeto,
   tituloTarefa,
@@ -53,19 +41,7 @@ const { isLeader } = useRole()
 
 onMounted(carregar)
 
-const busca = ref('')
 const rotulo = computed(() => `< MINHA MESA /> · ${dataCabecalho()} · ${meusProjetos.value.length} PROJETOS`)
-const periodoSemana = computed(() => `${semana.inicio.getDate()} – ${dataCurta(isoDia(semana.fim))}`)
-
-/** Enter na busca abre o quadro já filtrado. */
-function buscar() {
-  const termo = busca.value.trim()
-  router.push({ name: 'tarefas', query: termo ? { busca: termo } : {} })
-}
-
-function membrosDa(ids: number[]): Usuario[] {
-  return ids.map((id) => usuario(id)).filter((u): u is Usuario => !!u)
-}
 </script>
 
 <template>
@@ -74,7 +50,7 @@ function membrosDa(ids: number[]): Usuario[] {
   <div v-else class="mesa">
     <CabecalhoPagina class="surgir" :rotulo="rotulo" :titulo="`${saudacao()}, `" :destaque="auth.usuario?.nome ?? ''">
       <template #acoes>
-        <CampoBusca v-model="busca" class="busca" placeholder="Buscar..." label="Buscar tarefas" @keydown.enter="buscar" />
+        <BuscaGlobal class="busca" />
         <RouterLink :to="{ name: 'mensagens' }" class="sino" :aria-label="`Notificações: ${naoLidas.length} não lidas`">
           <IconeSvg nome="sino" :tamanho="18" />
           <span v-if="naoLidas.length" class="ponto" aria-hidden="true" />
@@ -93,21 +69,13 @@ function membrosDa(ids: number[]): Usuario[] {
           style="--ordem: 1"
           :numero="abertas.length"
           label="[01] Minhas tarefas"
-          :descricao="`abertas · ${abertasAlta} com prioridade alta`"
         />
         <RouterLink v-if="isLeader" :to="{ name: 'revisoes' }" class="ficha-link surgir" style="--ordem: 2">
-          <FichaContador :numero="paraRevisar" label="[02] Para revisar" descricao="entregas nos seus projetos" />
+          <FichaContador :numero="paraRevisar" label="[02] Para revisar" />
         </RouterLink>
-        <FichaContador v-else class="surgir" style="--ordem: 2" :numero="emRevisao" label="[02] Em revisão" descricao="aguardando o líder" />
-        <FichaContador class="surgir" style="--ordem: 3" :numero="meusProjetos.length" label="[03] Projetos" descricao="em que você participa" />
-        <FichaContador
-          class="surgir"
-          style="--ordem: 4"
-          :numero="naoLidas.length"
-          label="[04] Mensagens"
-          :descricao="`não lidas · ${naoLidasEmTarefas} em tarefas`"
-          destaque
-        />
+        <FichaContador v-else class="surgir" style="--ordem: 2" :numero="emRevisao" label="[02] Em revisão" />
+        <FichaContador class="surgir" style="--ordem: 3" :numero="meusProjetos.length" label="[03] Projetos" />
+        <FichaContador class="surgir" style="--ordem: 4" :numero="naoLidas.length" label="[04] Mensagens" destaque />
       </section>
 
       <div class="colunas">
@@ -160,10 +128,6 @@ function membrosDa(ids: number[]): Usuario[] {
             </div>
             <EstadoVazio v-else compacto titulo="Você ainda não está em nenhum projeto." />
           </CartaoSecao>
-
-          <CartaoSecao rotulo="[07] AGENDA" titulo="Esta semana" :detalhe="periodoSemana" class="agenda surgir" style="--ordem: 7">
-            <AgendaSemana :dias="dias" :nome-projeto="nomeProjeto" />
-          </CartaoSecao>
         </div>
 
         <div class="lateral">
@@ -197,32 +161,6 @@ function membrosDa(ids: number[]): Usuario[] {
             </ul>
             <EstadoVazio v-else compacto titulo="Nada novo por aqui." />
           </CartaoSecao>
-
-          <CartaoSecao
-            class="surgir"
-            style="--ordem: 7"
-            variante="mural"
-            rotulo="[10] MURAL"
-            titulo="Minhas equipes"
-            :link="{ para: { name: 'equipes' }, texto: 'Ver →' }"
-          >
-            <div v-if="minhasEquipes.length" class="grade-equipes">
-              <CartaoEquipe
-                v-for="equipe in minhasEquipes.slice(0, 2)"
-                :key="equipe.id"
-                :equipe="equipe"
-                :membros="membrosDa(equipe.idsMembros)"
-              />
-            </div>
-            <EstadoVazio v-else compacto titulo="Você ainda não está em nenhuma equipe." />
-          </CartaoSecao>
-
-          <CartaoSecao class="surgir" style="--ordem: 8" rotulo="[11] JORNAL" titulo="Notícias" :link="{ para: { name: 'noticias' }, texto: 'Todos →' }">
-            <ul v-if="noticias.length" class="lista">
-              <ItemNoticia v-for="noticia in noticias" :key="noticia.id" :noticia="noticia" />
-            </ul>
-            <EstadoVazio v-else compacto titulo="Nenhuma notícia ainda." />
-          </CartaoSecao>
         </div>
       </div>
     </template>
@@ -234,10 +172,6 @@ function membrosDa(ids: number[]): Usuario[] {
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-
-.busca {
-  width: min(240px, 100%);
 }
 
 .sino {
@@ -324,18 +258,29 @@ function membrosDa(ids: number[]): Usuario[] {
   gap: 16px;
 }
 
-.grade-equipes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 14px;
-}
-
-.agenda :deep(.corpo) {
-  padding: 0;
-}
-
 @media (max-width: 1099px) {
   .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .mesa {
+    gap: 20px;
+  }
+
+  .fichas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .principal,
+  .lateral,
+  .colunas {
+    gap: 16px;
+  }
+
+  .grade-projetos {
     grid-template-columns: minmax(0, 1fr);
   }
 }

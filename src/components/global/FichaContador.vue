@@ -15,7 +15,7 @@ withDefaults(
 </script>
 
 <template>
-  <article class="ficha" :class="{ destaque, compacto }">
+  <article class="ficha" :class="{ destaque, compacto, 'sem-descricao': !descricao && !compacto }">
     <p class="label">{{ label }}</p>
     <p><ContadorMecanico :numero="numero" :tom="destaque ? 'destaque' : 'normal'" :tamanho="compacto ? 'pequeno' : 'normal'" /></p>
     <p v-if="descricao" class="descricao">{{ descricao }}</p>
@@ -61,6 +61,12 @@ withDefaults(
   color: var(--text-muted);
 }
 
+/* Sem descrição: o número desce, com mais respiro entre o rótulo e ele */
+.sem-descricao {
+  gap: 22px;
+  padding-bottom: 24px;
+}
+
 /* Compacto: ficha menor, aba curta */
 .compacto {
   margin-top: 10px;
@@ -100,5 +106,21 @@ withDefaults(
 .ficha:hover {
   transform: translateY(-2px);
   box-shadow: var(--sombra-elevada);
+}
+
+@media (max-width: 599px) {
+  .ficha:not(.compacto) {
+    padding: 14px;
+  }
+
+  .ficha:not(.compacto) .label {
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+
+  .sem-descricao {
+    gap: 14px;
+    padding-bottom: 16px;
+  }
 }
 </style>
