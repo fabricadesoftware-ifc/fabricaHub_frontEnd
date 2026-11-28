@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { reactive } from 'vue'
 import { NOMES_EQUIPES, type CadastroEquipe, type VinculoEquipe } from '@/utils/gestao'
 import { isoDia } from '@/utils/datas'
@@ -60,9 +61,7 @@ function remover(vinculos: VinculoEquipe[], indice: number) {
         <div class="grade">
           <label class="campo">
             Equipe
-            <select v-model="form.nome">
-              <option v-for="n in dado.nomes" :key="n">{{ n }}</option>
-            </select>
+            <SelectPersonalizado v-model="form.nome" variante="campo" bloco rotulo="Equipe" :opcoes="dado.nomes" />
           </label>
           <label class="campo">
             Data de criação
@@ -84,10 +83,14 @@ function remover(vinculos: VinculoEquipe[], indice: number) {
         <div v-for="(v, i) in form[g.chave]" :key="i" class="linha">
           <label class="campo identidade">
             {{ g.singular }}
-            <select v-model="v.alvo" required>
-              <option disabled :value="0">Selecione</option>
-              <option v-for="op in dado[g.chave]" :key="op.id" :value="op.id">{{ op.nome }}</option>
-            </select>
+            <SelectPersonalizado
+              v-model="v.alvo"
+              variante="campo"
+              bloco
+              obrigatorio
+              :rotulo="g.singular"
+              :opcoes="dado[g.chave].map((op) => ({ valor: op.id, rotulo: op.nome }))"
+            />
           </label>
           <label class="campo">
             Entrada

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import AvatarPessoa from '@/components/global/AvatarPessoa.vue'
@@ -162,16 +163,15 @@ function funcoesPara(atual: string) {
                   </span>
                 </td>
                 <td>
-                  <label class="sr-only" :for="`funcao-${linha.idUsuario}`">Função de {{ linha.usuario.nome }}</label>
-                  <select
-                    :id="`funcao-${linha.idUsuario}`"
+                  <SelectPersonalizado
                     class="funcao"
-                    :value="linha.funcao"
-                    :disabled="ocupado === linha.idUsuario"
-                    @change="trocarFuncao(linha.idUsuario, ($event.target as HTMLSelectElement).value)"
-                  >
-                    <option v-for="f in funcoesPara(linha.funcao)" :key="f" :value="f">{{ f }}</option>
-                  </select>
+                    variante="campo"
+                    :model-value="linha.funcao"
+                    :rotulo="`Função de ${linha.usuario.nome}`"
+                    :desabilitado="ocupado === linha.idUsuario"
+                    :opcoes="funcoesPara(linha.funcao)"
+                    @update:model-value="trocarFuncao(linha.idUsuario, $event)"
+                  />
                 </td>
                 <td class="mono">{{ linha.desde ? mesAno(linha.desde) : '—' }}</td>
                 <td class="mono" :class="{ destaque: linha.abertas > 2 }">{{ linha.abertas }}</td>
@@ -333,17 +333,6 @@ tr[aria-busy='true'] {
 
 .funcao {
   min-width: 140px;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-btn);
-  background: var(--ink);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.funcao:focus-visible {
-  border-color: var(--accent);
 }
 
 .mono {

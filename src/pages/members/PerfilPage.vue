@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import AvatarPessoa from '@/components/global/AvatarPessoa.vue'
 import BotaoBase from '@/components/global/BotaoBase.vue'
@@ -139,9 +140,7 @@ const registro = computed(() => (usuario.value ? `${NOME_PAPEL[papel.value]} · 
             <li v-for="(link, i) in form.links" :key="i" class="link">
               <label class="link-tipo">
                 <span class="sr-only">Tipo do link {{ i + 1 }}</span>
-                <select v-model="link.tipo">
-                  <option v-for="tipo in TIPOS_LINK" :key="tipo" :value="tipo">{{ tipo }}</option>
-                </select>
+                <SelectPersonalizado v-model="link.tipo" variante="campo" bloco :rotulo="`Tipo do link ${i + 1}`" :opcoes="TIPOS_LINK" />
               </label>
               <label class="link-url">
                 <span class="sr-only">Endereço do link {{ i + 1 }}</span>
@@ -294,8 +293,7 @@ const registro = computed(() => (usuario.value ? `${NOME_PAPEL[papel.value]} · 
 }
 
 input,
-textarea,
-select {
+textarea {
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--border);
@@ -306,8 +304,7 @@ select {
 }
 
 input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
+textarea:focus-visible {
   border-color: var(--accent);
 }
 
@@ -358,7 +355,6 @@ textarea {
   gap: 8px;
 }
 
-.link-tipo select,
 .link-url input {
   width: 100%;
 }

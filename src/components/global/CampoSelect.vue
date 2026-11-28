@@ -1,5 +1,8 @@
 <script setup lang="ts">
-withDefaults(
+import { computed, useId } from 'vue'
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
+
+const props = withDefaults(
   defineProps<{
     label: string
     /** String simples = valor e rótulo iguais. */
@@ -13,24 +16,23 @@ withDefaults(
 )
 
 const modelo = defineModel<string>({ default: '' })
+const idLabel = useId()
 
-function valor(opcao: string | { valor: string }) {
-  return typeof opcao === 'string' ? opcao : opcao.valor
-}
-
-function rotulo(opcao: string | { rotulo: string }) {
-  return typeof opcao === 'string' ? opcao : opcao.rotulo
-}
+const todas = computed(() => (props.vazio ? [{ valor: '', rotulo: props.vazio }, ...props.opcoes.map((o) => (typeof o === 'string' ? { valor: o, rotulo: o } : o))] : props.opcoes))
 </script>
 
 <template>
-  <label class="campo-select" :class="disposicao">
-    <span class="label">{{ label }}</span>
-    <select v-model="modelo">
-      <option v-if="vazio" value="">{{ vazio }}</option>
-      <option v-for="opcao in opcoes" :key="valor(opcao)" :value="valor(opcao)">{{ rotulo(opcao) }}</option>
-    </select>
-  </label>
+  <div class="campo-select" :class="disposicao">
+    <span :id="idLabel" class="label">{{ label }}</span>
+    <SelectPersonalizado
+      v-model="modelo"
+      :opcoes="todas"
+      :rotulado-por="idLabel"
+      variante="campo"
+      :bloco="disposicao === 'cima'"
+      :style="{ '--sel-bg': disposicao === 'cima' ? 'var(--ink)' : 'var(--surface)' }"
+    />
+  </div>
 </template>
 
 <style scoped>
@@ -59,29 +61,5 @@ function rotulo(opcao: string | { rotulo: string }) {
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--text-subtle);
-}
-
-select {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-btn);
-  background: var(--surface);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color var(--dur-media);
-}
-
-.cima select {
-  background: var(--ink);
-}
-
-select:hover {
-  border-color: rgba(255, 255, 255, .2);
-}
-
-select:focus-visible {
-  border-color: var(--accent);
 }
 </style>
