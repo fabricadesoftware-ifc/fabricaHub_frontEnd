@@ -38,6 +38,9 @@ const inicial = computed(() => props.nome.charAt(0).toUpperCase())
       <div class="rodape">
         <p class="registro">{{ nomesPapel[papel] }}</p>
         <div class="acoes">
+          <RouterLink :to="{ name: 'perfil' }" class="botao-icone" aria-label="Editar perfil" title="Editar perfil">
+            <IconeSvg nome="config" :tamanho="16" />
+          </RouterLink>
           <button type="button" class="botao-icone" aria-label="Sair" @click="$emit('sair')">
             <IconeSvg nome="sair" :tamanho="16" />
           </button>
@@ -171,6 +174,7 @@ const inicial = computed(() => props.nome.charAt(0).toUpperCase())
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
+  text-decoration: none;
 }
 
 .botao-icone:hover {

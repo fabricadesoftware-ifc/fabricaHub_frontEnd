@@ -8,7 +8,7 @@ defineEmits<{ recarregar: [] }>()
 </script>
 <template>
   <div class="gestao surgir">
-    <CabecalhoPagina :rotulo="'< ' + rotulo + ' />'" :titulo="titulo" destaque="_">
+    <CabecalhoPagina :rotulo="'< ' + rotulo + ' />'" :titulo="titulo">
       <template v-if="$slots.acoes" #acoes><slot name="acoes" /></template>
     </CabecalhoPagina>
     <div v-if="carregando" aria-busy="true" aria-label="Carregando"><EsqueletoBloco altura="160px" /></div>

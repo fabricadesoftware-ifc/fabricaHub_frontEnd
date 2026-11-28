@@ -54,6 +54,8 @@ withDefaults(
 .cabecalho {
   display: flex;
   align-items: flex-end;
+  /* Link/detalhe alinham pela linha de base do rótulo (ou do título, quando há) */
+  align-items: last baseline;
   justify-content: space-between;
   gap: 12px;
   padding: 16px 18px 12px;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import { useRoute } from 'vue-router'
 import BotaoBase from '@/components/global/BotaoBase.vue'
@@ -102,9 +103,7 @@ function meta(largura: number, altura: number, idAutor: number, data: string) {
         </div>
         <label class="tipo-envio">
           <span class="sr-only">Enviar como</span>
-          <select v-model="tipoEnvio">
-            <option v-for="t in TIPOS_ARQUIVO" :key="t" :value="t">{{ ROTULO_TIPO[t] }}</option>
-          </select>
+          <SelectPersonalizado v-model="tipoEnvio" variante="campo" rotulo="Enviar como" :opcoes="TIPOS_ARQUIVO.map((t) => ({ valor: t, rotulo: ROTULO_TIPO[t] }))" />
         </label>
         <BotaoBase :disabled="enviando" @click="seletor?.click()">{{ enviando ? 'Enviando…' : 'Escolher arquivo' }}</BotaoBase>
         <input
@@ -154,13 +153,15 @@ function meta(largura: number, altura: number, idAutor: number, data: string) {
             <div class="controles">
               <label class="tipo">
                 <span class="sr-only">Tipo de {{ imagem.arquivo }}</span>
-                <select
-                  :value="imagem.tipo"
-                  :disabled="ocupado === imagem.id"
-                  @change="trocarTipo(imagem.id, ($event.target as HTMLSelectElement).value as TipoArquivoGaleria)"
-                >
-                  <option v-for="t in TIPOS_ARQUIVO" :key="t" :value="t">{{ ROTULO_TIPO[t] }}</option>
-                </select>
+                <SelectPersonalizado
+                  :model-value="imagem.tipo"
+                  variante="campo"
+                  bloco
+                  :rotulo="`Tipo de ${imagem.arquivo}`"
+                  :desabilitado="ocupado === imagem.id"
+                  :opcoes="TIPOS_ARQUIVO.map((t) => ({ valor: t, rotulo: ROTULO_TIPO[t] }))"
+                  @update:model-value="trocarTipo(imagem.id, $event as TipoArquivoGaleria)"
+                />
               </label>
               <button
                 type="button"
@@ -230,22 +231,6 @@ function meta(largura: number, altura: number, idAutor: number, data: string) {
 .envio-dica {
   font-size: 12px;
   color: var(--text-muted);
-}
-
-.tipo-envio select,
-.tipo select {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-btn);
-  background: var(--ink);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.tipo-envio select:focus-visible,
-.tipo select:focus-visible {
-  border-color: var(--accent);
 }
 
 .aviso {
@@ -358,11 +343,6 @@ function meta(largura: number, altura: number, idAutor: number, data: string) {
 .tipo {
   flex: 1;
   display: flex;
-}
-
-.tipo select {
-  flex: 1;
-  min-width: 0;
 }
 
 .excluir {

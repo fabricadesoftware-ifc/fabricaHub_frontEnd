@@ -28,7 +28,7 @@ function decidir(id: number, aprovar: boolean) {
     <header>
       <div>
         <small>&lt; CONTROLE DE ENTRADA /&gt;</small>
-        <h1>Acessos<span>_</span></h1>
+        <h1>Acessos</h1>
       </div>
     </header>
     <nav class="abas" aria-label="Situação do acesso">

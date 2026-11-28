@@ -23,7 +23,7 @@ function voltar() {
   <AuthLayout :esferas="false" colunas="gaveta">
     <section class="conteudo">
       <RotuloSecao rotulo="[404] FICHA NÃO ENCONTRADA" nivel="h1" tamanho="grande">
-        Essa ficha não está na <span class="destaque">gaveta_</span>
+        Essa ficha não está na <span class="destaque">gaveta</span>
       </RotuloSecao>
 
       <p class="descricao">

@@ -45,21 +45,10 @@ import EsqueletoBloco from '@/components/global/EsqueletoBloco.vue'
             <div class="linha"><EsqueletoBloco largura="40px" altura="16px" /><EsqueletoBloco largura="56px" altura="16px" /></div>
           </div>
         </div>
-
-        <div class="bloco agenda">
-          <div class="pilha"><EsqueletoBloco largura="80px" altura="10px" /><EsqueletoBloco largura="130px" altura="18px" /></div>
-          <div class="dias">
-            <div v-for="i in 5" :key="i" class="pilha">
-              <EsqueletoBloco largura="30px" altura="10px" />
-              <EsqueletoBloco largura="26px" altura="20px" />
-              <EsqueletoBloco altura="34px" raio="4px" />
-            </div>
-          </div>
-        </div>
       </div>
 
       <div class="lateral">
-        <div v-for="i in 4" :key="i" class="bloco lado" :class="{ mural: i === 3 }">
+        <div v-for="i in 2" :key="i" class="bloco lado">
           <div class="pilha"><EsqueletoBloco largura="90px" altura="10px" /><EsqueletoBloco largura="130px" altura="18px" /></div>
           <EsqueletoBloco altura="44px" raio="8px" />
           <EsqueletoBloco altura="44px" raio="8px" />

@@ -122,7 +122,7 @@ onMounted(async () => {
 
 <template>
   <div class="pagina">
-    <CabecalhoPagina class="surgir" :rotulo="rotulo" titulo="Mensagens">
+    <CabecalhoPagina class="surgir" :class="{ 'topo-oculto': aberta }" :rotulo="rotulo" titulo="Mensagens">
       <template #acoes>
         <BotaoBase @click="abrirModal()"><IconeSvg nome="mais" :tamanho="16" /> Nova mensagem</BotaoBase>
       </template>
@@ -468,6 +468,11 @@ onMounted(async () => {
 
 /* Abaixo de 900px: lista OU conversa, com botão de voltar */
 @media (max-width: 899px) {
+  /* Com uma conversa aberta, o título da página sai e a conversa ganha a tela */
+  .topo-oculto {
+    display: none;
+  }
+
   .caixa {
     grid-template-columns: minmax(0, 1fr);
     height: auto;

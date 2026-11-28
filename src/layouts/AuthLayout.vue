@@ -30,13 +30,7 @@ withDefaults(
     </main>
 
     <footer class="rodape">
-      <p>IFC ARAQUARI · FÁBRICA DE SOFTWARE</p>
-      <span class="bolinhas" aria-hidden="true">
-        <span class="laranja" />
-        <span class="turquesa" />
-        <span class="vermelha" />
-        <span class="azul" />
-      </span>
+      <p>© 2026 Fábrica de Software. Todos os direitos reservados.</p>
     </footer>
   </div>
 </template>
@@ -119,35 +113,15 @@ withDefaults(
 .rodape {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px clamp(16px, 4vw, 32px);
-  border-top: 1px solid var(--border);
+  justify-content: center;
+  padding: 16px clamp(16px, 4vw, 32px) 36px;
 }
 
 .rodape p {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
+  font-size: 12px;
+  text-align: center;
   color: var(--text-subtle);
 }
-
-.bolinhas {
-  display: flex;
-  gap: 5px;
-}
-
-.bolinhas span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-
-.bolinhas .laranja { background: var(--brand-orange); }
-.bolinhas .turquesa { background: var(--brand-teal); }
-.bolinhas .vermelha { background: var(--brand-red); }
-.bolinhas .azul { background: var(--brand-blue); }
 
 @media (max-width: 899px) {
   .colunas.cracha,

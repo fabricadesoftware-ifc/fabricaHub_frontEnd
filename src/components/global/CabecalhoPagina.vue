@@ -76,4 +76,30 @@ withDefaults(
   align-items: center;
   gap: 10px;
 }
+
+@media (max-width: 599px) {
+  /* Título à esquerda e ações (busca, sino) ao lado, na mesma linha */
+  .cabecalho-pagina {
+    align-items: flex-start;
+  }
+
+  .textos {
+    flex: 1 1 170px;
+  }
+
+  .acoes {
+    flex: 0 0 auto;
+  }
+
+  /* Busca solta nas ações ocupa a largura toda */
+  .acoes > :deep(.campo-busca) {
+    width: calc(100vw - 32px) !important;
+    max-width: 100%;
+  }
+
+  .rotulo {
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+}
 </style>

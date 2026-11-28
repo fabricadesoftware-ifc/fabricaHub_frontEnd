@@ -81,4 +81,11 @@ input::placeholder {
 .campo-busca {
   transition: border-color var(--dur-media);
 }
+
+/* Sem teclado físico no celular: o atalho não faz sentido */
+@media (max-width: 599px) {
+  .atalho {
+    display: none;
+  }
+}
 </style>

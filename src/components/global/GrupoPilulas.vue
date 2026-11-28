@@ -92,4 +92,24 @@ const modelo = defineModel<T>({ required: true })
   background: var(--surface-2);
   color: var(--text);
 }
+
+/* Mobile: as pílulas ficam numa fileira só, rolando para o lado */
+@media (max-width: 599px) {
+  .grupo-pilulas.pilulas {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .grupo-pilulas.pilulas::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grupo-pilulas.pilulas .pilula {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
 </style>

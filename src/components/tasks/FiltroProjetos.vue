@@ -76,11 +76,28 @@ const selecionado = defineModel<number | null>({ default: null })
 }
 
 .chip {
+  flex-shrink: 0;
+  white-space: nowrap;
   transition: background-color var(--dur-media), color var(--dur-media), border-color var(--dur-media),
     transform var(--dur-rapida);
 }
 
 .chip:active {
   transform: scale(.96);
+}
+
+/* Mobile: uma fileira só, rolando para o lado */
+@media (max-width: 599px) {
+  .filtro {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filtro::-webkit-scrollbar {
+    display: none;
+  }
 }
 </style>

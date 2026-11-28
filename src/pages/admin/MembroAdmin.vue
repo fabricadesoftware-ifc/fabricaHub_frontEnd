@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { computed, ref, reactive, useTemplateRef } from 'vue'
 import { catalogo } from '@/api/cadastros'
 import BotaoBase from '@/components/global/BotaoBase.vue'
@@ -58,14 +59,14 @@ function remover(tag: string) {
           </label>
           <label class="campo">
             Curso
-            <select v-model="form.curso" required><option v-for="c in catalogo.Cursos" :key="c">{{ c }}</option></select>
+            <SelectPersonalizado v-model="form.curso" variante="campo" bloco obrigatorio rotulo="Curso" :opcoes="catalogo.Cursos" />
           </label>
           <label class="campo">
             Função
-            <select v-model="form.funcao" required><option v-for="f in catalogo.Funções" :key="f">{{ f }}</option></select>
+            <SelectPersonalizado v-model="form.funcao" variante="campo" bloco obrigatorio rotulo="Função" :opcoes="catalogo.Funções" />
           </label>
           <label class="campo">Área
-            <select v-model="form.area"><option v-for="a in catalogo.Áreas" :key="a">{{ a }}</option></select>
+            <SelectPersonalizado v-model="form.area" variante="campo" bloco rotulo="Área" :opcoes="catalogo.Áreas" />
           </label>
         </div>
       </CartaoSecao>
@@ -73,17 +74,23 @@ function remover(tag: string) {
         <div class="grade">
           <label class="campo">
             Status
-            <select v-model="form.ativo">
-              <option :value="true">Ativo</option>
-              <option :value="false">Inativo</option>
-            </select>
+            <SelectPersonalizado
+              v-model="form.ativo"
+              variante="campo"
+              bloco
+              rotulo="Status"
+              :opcoes="[{ valor: true, rotulo: 'Ativo' }, { valor: false, rotulo: 'Inativo' }]"
+            />
           </label>
           <label class="campo">
             Papel de acesso
-            <select v-model="form.isSuper">
-              <option :value="false">Membro</option>
-              <option :value="true">Administrador</option>
-            </select>
+            <SelectPersonalizado
+              v-model="form.isSuper"
+              variante="campo"
+              bloco
+              rotulo="Papel de acesso"
+              :opcoes="[{ valor: false, rotulo: 'Membro' }, { valor: true, rotulo: 'Administrador' }]"
+            />
           </label>
         </div>
         <small>A liderança é atribuída na ficha de cada projeto.</small>
@@ -111,10 +118,7 @@ function remover(tag: string) {
         <h2 id="titulo-tag">Associar tag</h2>
         <label class="campo">
           Tag
-          <select v-model="tag" required>
-            <option value="" disabled>Selecione uma tag</option>
-            <option v-for="t in disponiveis" :key="t">{{ t }}</option>
-          </select>
+          <SelectPersonalizado v-model="tag" variante="campo" bloco obrigatorio rotulo="Tag" placeholder="Selecione uma tag" :opcoes="disponiveis" />
         </label>
         <div class="botoes">
           <BotaoBase variante="secundario" @click="dialogo?.close()">Cancelar</BotaoBase>

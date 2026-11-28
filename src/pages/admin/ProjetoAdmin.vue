@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { reactive } from 'vue'
 import { STATUS_PROJETO } from '@/composables/useListaProjetos'
 import type { CadastroProjeto } from '@/utils/gestao'
@@ -40,9 +41,7 @@ const { dado, carregando, erro, carregar } = useCargaGestao(async () => {
           </label>
           <label class="campo">
             Status
-            <select v-model="form.status">
-              <option v-for="s in STATUS_PROJETO" :key="s">{{ s }}</option>
-            </select>
+            <SelectPersonalizado v-model="form.status" variante="campo" bloco rotulo="Status" :opcoes="STATUS_PROJETO" />
           </label>
         </div>
         <label class="campo">
@@ -58,17 +57,27 @@ const { dado, carregando, erro, carregar } = useCargaGestao(async () => {
         <div class="grade">
           <label class="campo">
             Líder
-            <select v-model="form.idLead" required>
-              <option disabled :value="0">Selecione o líder</option>
-              <option v-for="m in dado.membros" :key="m.id" :value="m.id">{{ m.nomeCompleto }}</option>
-            </select>
+            <SelectPersonalizado
+              v-model="form.idLead"
+              variante="campo"
+              bloco
+              obrigatorio
+              rotulo="Líder"
+              placeholder="Selecione o líder"
+              :opcoes="dado.membros.map((m) => ({ valor: m.id, rotulo: m.nomeCompleto }))"
+            />
           </label>
           <label class="campo">
             Orientador
-            <select v-model="form.idOrientador" required>
-              <option disabled :value="0">Selecione o orientador</option>
-              <option v-for="m in dado.membros" :key="m.id" :value="m.id">{{ m.nomeCompleto }}</option>
-            </select>
+            <SelectPersonalizado
+              v-model="form.idOrientador"
+              variante="campo"
+              bloco
+              obrigatorio
+              rotulo="Orientador"
+              placeholder="Selecione o orientador"
+              :opcoes="dado.membros.map((m) => ({ valor: m.id, rotulo: m.nomeCompleto }))"
+            />
           </label>
         </div>
       </CartaoSecao>

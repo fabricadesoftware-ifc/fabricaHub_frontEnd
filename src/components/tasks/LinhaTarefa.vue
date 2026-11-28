@@ -115,9 +115,14 @@ input:disabled {
 }
 
 @media (max-width: 599px) {
+  /* Título em cima; status e prioridade lado a lado embaixo */
   .linha {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto auto minmax(0, 1fr);
     row-gap: 8px;
+  }
+
+  .textos {
+    grid-column: 2 / -1;
   }
 
   .linha > :nth-child(3) {
@@ -125,7 +130,7 @@ input:disabled {
   }
 
   .prioridade {
-    grid-column: 2;
+    grid-column: 3;
     justify-self: start;
   }
 }

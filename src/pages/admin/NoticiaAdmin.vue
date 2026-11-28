@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { reactive } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import type { CadastroNoticia } from '@/utils/gestao'
@@ -54,9 +55,7 @@ function remover(i: number) {
         <div class="grade">
           <label class="campo">
             Categoria
-            <select v-model="form.categoria">
-              <option v-for="c in CATEGORIAS" :key="c">{{ c }}</option>
-            </select>
+            <SelectPersonalizado v-model="form.categoria" variante="campo" bloco rotulo="Categoria" :opcoes="CATEGORIAS" />
           </label>
           <label class="campo">
             Data

@@ -414,7 +414,7 @@ function mensagemPara(pessoa: Usuario) {
 .cabeca {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }

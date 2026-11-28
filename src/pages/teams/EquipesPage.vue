@@ -8,6 +8,8 @@ import EsqueletoBloco from '@/components/global/EsqueletoBloco.vue'
 import EstadoErro from '@/components/global/EstadoErro.vue'
 import EstadoVazio from '@/components/global/EstadoVazio.vue'
 import GrupoPilulas from '@/components/global/GrupoPilulas.vue'
+import LinhaBusca from '@/components/global/LinhaBusca.vue'
+import SelectPersonalizado from '@/components/global/SelectPersonalizado.vue'
 import { useListaEquipes, type FiltroEquipes } from '@/composables/useListaEquipes'
 import { corTextoSobre } from '@/utils/cores'
 import { mesAno } from '@/utils/datas'
@@ -30,12 +32,19 @@ const rotulo = computed(() => `< QUADRO DE EQUIPES /> · ${total.value} EQUIPES`
   <div class="pagina">
     <CabecalhoPagina class="surgir" :rotulo="rotulo" titulo="Equipes da " destaque="Fábrica">
       <template #acoes>
-        <CampoBusca v-model="busca" class="busca" placeholder="Buscar equipe..." label="Buscar equipe" />
+        <LinhaBusca>
+          <template #busca>
+            <CampoBusca v-model="busca" class="busca" placeholder="Buscar equipe..." label="Buscar equipe" />
+          </template>
+          <template #filtro>
+            <SelectPersonalizado v-model="filtro" variante="campo" bloco rotulo="Filtrar equipes" :opcoes="opcoes" />
+          </template>
+        </LinhaBusca>
         <BotaoBase v-if="gestao" :para="{ name: 'admin-equipes-criar' }">Nova equipe</BotaoBase>
       </template>
     </CabecalhoPagina>
 
-    <GrupoPilulas v-model="filtro" class="surgir" style="--ordem: 1" :opcoes="opcoes" label="Filtrar equipes" />
+    <GrupoPilulas v-model="filtro" class="surgir pilulas-desktop" style="--ordem: 1" :opcoes="opcoes" label="Filtrar equipes" />
 
     <div v-if="carregando" class="quadro" aria-hidden="true">
       <span class="trilho" />
@@ -254,5 +263,12 @@ const rotulo = computed(() => `< QUADRO DE EQUIPES /> · ${total.value} EQUIPES`
 
 .ficha-esqueleto {
   margin-top: 0;
+}
+
+/* No celular o filtro é o select ao lado da busca */
+@media (max-width: 599px) {
+  .pilulas-desktop {
+    display: none !important;
+  }
 }
 </style>

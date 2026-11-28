@@ -7,9 +7,10 @@ import { logoFabrica as logo } from '@/utils/logo'
     <RouterLink to="/" class="topo" aria-label="FabricaHUB, ir para o Dashboard">
       <img v-if="logo" :src="logo" alt="" width="72" height="50" class="logo" />
       <span v-else class="logo logo-reserva" aria-hidden="true">FÁBRICA</span>
+      <span class="divisor" aria-hidden="true" />
       <span class="textos">
         <span class="nome">Fabrica<span class="hub">HUB</span></span>
-        <span class="local">IFC · ARAQUARI</span>
+        <span class="local">Fábrica de Software · IFC</span>
       </span>
     </RouterLink>
     <div class="divisoria" aria-hidden="true">
@@ -61,7 +62,16 @@ import { logoFabrica as logo } from '@/utils/logo'
   min-width: 0;
 }
 
+.divisor {
+  flex-shrink: 0;
+  width: 1px;
+  height: 44px;
+  margin: 0 6px;
+  background: var(--border);
+}
+
 .nome {
+  font-family: var(--font-mono);
   font-size: 19px;
   font-weight: 800;
   line-height: 1.2;
@@ -72,10 +82,9 @@ import { logoFabrica as logo } from '@/utils/logo'
 }
 
 .local {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  color: var(--text-subtle);
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .divisoria {
